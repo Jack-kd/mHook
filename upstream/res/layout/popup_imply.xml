@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textSize="8.0dip" android:textColor="#fffbfbfb" android:gravity="center" android:id="@id/tv_imply" android:background="@drawable/popup_imply" android:layout_width="110.0dip" android:layout_height="wrap_content" android:text="一小时后点这里\n有惊喜哦~" />
+</LinearLayout>

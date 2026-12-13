@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/appInfoItem" android:background="@drawable/md_card_bg" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="5.0dip" android:layout_marginBottom="5.0dip" android:foreground="?android:selectableItemBackground">
+        <LinearLayout android:orientation="vertical" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/md_text_primary" android:ellipsize="end" android:id="@id/item_name_tv" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Google Inc." android:maxLines="1" android:layout_weight="1.0" />
+                <TextView android:textSize="13.0sp" android:textColor="@color/md_text_secondary" android:id="@id/item_ver" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:text="1.3.2" />
+            </LinearLayout>
+            <TextView android:textSize="12.0sp" android:textColor="@color/md_text_secondary" android:ellipsize="end" android:id="@id/item_pkg" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="com.google.android.apps" android:maxLines="1" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

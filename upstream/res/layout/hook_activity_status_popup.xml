@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <androidx.cardview.widget.CardView android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="10.0dip">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <com.qmuiteam.qmui.widget.grouplist.QMUIGroupListView android:id="@id/groupListView" android:layout_width="fill_parent" android:layout_height="wrap_content" />
+            <TextView android:textSize="14.0dip" android:textColor="@color/qmui_config_color_50_pure_black" android:id="@id/textView6" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="20.0dip" android:text="此对比不代表配置最终使用结果，以实际使用为准" />
+        </LinearLayout>
+    </androidx.cardview.widget.CardView>
+</LinearLayout>

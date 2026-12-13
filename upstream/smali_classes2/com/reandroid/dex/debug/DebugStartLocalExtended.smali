@@ -1,0 +1,484 @@
+.class public Lcom/reandroid/dex/debug/DebugStartLocalExtended;
+.super Lcom/reandroid/dex/debug/DebugStartLocalBlock;
+.source "DebugStartLocalExtended.java"
+
+
+# instance fields
+.field private final mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Lcom/reandroid/dex/reference/Base1Ule128IdItemReference<",
+            "Lcom/reandroid/dex/id/StringId;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 2
+
+    const/4 v0, 0x1
+
+    .line 24
+    sget-object v1, Lcom/reandroid/dex/debug/DebugElementType;->START_LOCAL_EXTENDED:Lcom/reandroid/dex/debug/DebugElementType;
+
+    invoke-direct {p0, v0, v1}, Lcom/reandroid/dex/debug/DebugStartLocalBlock;-><init>(ILcom/reandroid/dex/debug/DebugElementType;)V
+
+    .line 25
+    new-instance v0, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    sget-object v1, Lcom/reandroid/dex/sections/SectionType;->STRING_ID:Lcom/reandroid/dex/sections/SectionType;
+
+    invoke-direct {v0, v1}, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;-><init>(Lcom/reandroid/dex/sections/SectionType;)V
+
+    iput-object v0, p0, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    const/4 v1, 0x4
+
+    .line 27
+    invoke-virtual {p0, v1, v0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->addChild(ILcom/reandroid/arsc/base/Block;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public appendLabelName(Lcom/reandroid/dex/smali/SmaliWriter;)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/io/IOException;
+        }
+    .end annotation
+
+    .line 53
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->isValid()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    .line 54
+    invoke-super {p0, p1}, Lcom/reandroid/dex/debug/DebugStartLocalBlock;->appendLabelName(Lcom/reandroid/dex/smali/SmaliWriter;)V
+
+    .line 55
+    const-string v0, ", "
+
+    invoke-virtual {p1, v0}, Lcom/reandroid/dex/smali/SmaliWriter;->append(Ljava/lang/CharSequence;)Lcom/reandroid/dex/smali/SmaliWriter;
+
+    .line 56
+    iget-object v0, p0, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    invoke-virtual {v0, p1}, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;->append(Lcom/reandroid/dex/smali/SmaliWriter;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method compareDetailElement(Lcom/reandroid/dex/debug/DebugElementBlock;)I
+    .locals 1
+
+    .line 84
+    invoke-super {p0, p1}, Lcom/reandroid/dex/debug/DebugStartLocalBlock;->compareDetailElement(Lcom/reandroid/dex/debug/DebugElementBlock;)I
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return v0
+
+    .line 88
+    :cond_0
+    check-cast p1, Lcom/reandroid/dex/debug/DebugStartLocalExtended;
+
+    .line 89
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getSignatureKey()Lcom/reandroid/dex/key/StringKey;
+
+    move-result-object v0
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getSignatureKey()Lcom/reandroid/dex/key/StringKey;
+
+    move-result-object p1
+
+    invoke-static {v0, p1}, Lcom/reandroid/utils/CompareUtil;->compare(Ljava/lang/Comparable;Ljava/lang/Comparable;)I
+
+    move-result p1
+
+    return p1
+.end method
+
+.method public equals(Ljava/lang/Object;)Z
+    .locals 4
+
+    const/4 v0, 0x1
+
+    if-ne p0, p1, :cond_0
+
+    return v0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_2
+
+    .line 98
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v2
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    move-result-object v3
+
+    if-eq v2, v3, :cond_1
+
+    goto :goto_0
+
+    .line 101
+    :cond_1
+    check-cast p1, Lcom/reandroid/dex/debug/DebugStartLocalExtended;
+
+    .line 102
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getFlag()I
+
+    move-result v2
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getFlag()I
+
+    move-result v3
+
+    if-ne v2, v3, :cond_2
+
+    .line 103
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getRegisterNumber()I
+
+    move-result v2
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getRegisterNumber()I
+
+    move-result v3
+
+    if-ne v2, v3, :cond_2
+
+    .line 104
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getName()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getName()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v2, v3}, Lcom/reandroid/utils/ObjectsUtil;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    .line 105
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getType()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getType()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v2, v3}, Lcom/reandroid/utils/ObjectsUtil;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    .line 106
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getSignature()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getSignature()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-static {v2, p1}, Lcom/reandroid/utils/ObjectsUtil;->equals(Ljava/lang/Object;Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_2
+
+    return v0
+
+    :cond_2
+    :goto_0
+    return v1
+.end method
+
+.method public fromSmali(Lcom/reandroid/dex/smali/model/Smali;)V
+    .locals 0
+
+    .line 78
+    invoke-super {p0, p1}, Lcom/reandroid/dex/debug/DebugStartLocalBlock;->fromSmali(Lcom/reandroid/dex/smali/model/Smali;)V
+
+    .line 79
+    check-cast p1, Lcom/reandroid/dex/smali/model/SmaliDebugLocal;
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/smali/model/SmaliDebugLocal;->getSignature()Lcom/reandroid/dex/key/StringKey;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->setSignature(Lcom/reandroid/dex/key/StringKey;)V
+
+    return-void
+.end method
+
+.method public getElementType()Lcom/reandroid/dex/debug/DebugElementType;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Lcom/reandroid/dex/debug/DebugElementType<",
+            "Lcom/reandroid/dex/debug/DebugStartLocalExtended;",
+            ">;"
+        }
+    .end annotation
+
+    .line 61
+    sget-object v0, Lcom/reandroid/dex/debug/DebugElementType;->START_LOCAL_EXTENDED:Lcom/reandroid/dex/debug/DebugElementType;
+
+    return-object v0
+.end method
+
+.method public getSignature()Ljava/lang/String;
+    .locals 1
+
+    .line 35
+    iget-object v0, p0, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    invoke-virtual {v0}, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;->getItem()Lcom/reandroid/dex/id/IdItem;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/reandroid/dex/id/StringId;
+
+    if-eqz v0, :cond_0
+
+    .line 37
+    invoke-virtual {v0}, Lcom/reandroid/dex/id/StringId;->getString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return-object v0
+.end method
+
+.method public getSignatureKey()Lcom/reandroid/dex/key/StringKey;
+    .locals 1
+
+    .line 42
+    iget-object v0, p0, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    invoke-virtual {v0}, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;->getKey()Lcom/reandroid/dex/key/Key;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/reandroid/dex/key/StringKey;
+
+    return-object v0
+.end method
+
+.method public hashCode()I
+    .locals 4
+
+    .line 111
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getFlag()I
+
+    move-result v0
+
+    const/16 v1, 0x1f
+
+    add-int/2addr v0, v1
+
+    mul-int/2addr v0, v1
+
+    .line 112
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getRegisterNumber()I
+
+    move-result v2
+
+    add-int/2addr v0, v2
+
+    mul-int/2addr v0, v1
+
+    .line 113
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getName()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getType()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->getSignature()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-static {v1, v2, v3}, Lcom/reandroid/utils/ObjectsUtil;->hash(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)I
+
+    move-result v1
+
+    add-int/2addr v0, v1
+
+    return v0
+.end method
+
+.method public isValid()Z
+    .locals 1
+
+    .line 32
+    invoke-virtual {p0}, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->isRemoved()Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    invoke-virtual {v0}, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;->getItem()Lcom/reandroid/dex/id/IdItem;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public merge(Lcom/reandroid/dex/debug/DebugElementBlock;)V
+    .locals 1
+
+    .line 71
+    invoke-super {p0, p1}, Lcom/reandroid/dex/debug/DebugStartLocalBlock;->merge(Lcom/reandroid/dex/debug/DebugElementBlock;)V
+
+    .line 72
+    check-cast p1, Lcom/reandroid/dex/debug/DebugStartLocalExtended;
+
+    .line 73
+    iget-object v0, p0, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    iget-object p1, p1, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    invoke-virtual {p1}, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;->getKey()Lcom/reandroid/dex/key/Key;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;->setKey(Lcom/reandroid/dex/key/Key;)V
+
+    return-void
+.end method
+
+.method public setSignature(Lcom/reandroid/dex/key/StringKey;)V
+    .locals 1
+
+    .line 48
+    iget-object v0, p0, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    invoke-virtual {v0, p1}, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;->setKey(Lcom/reandroid/dex/key/Key;)V
+
+    return-void
+.end method
+
+.method public setSignature(Ljava/lang/String;)V
+    .locals 1
+
+    .line 45
+    iget-object v0, p0, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    invoke-static {p1}, Lcom/reandroid/dex/key/StringKey;->create(Ljava/lang/String;)Lcom/reandroid/dex/key/StringKey;
+
+    move-result-object p1
+
+    invoke-virtual {v0, p1}, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;->setKey(Lcom/reandroid/dex/key/Key;)V
+
+    return-void
+.end method
+
+.method public toString()Ljava/lang/String;
+    .locals 2
+
+    .line 119
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-super {p0}, Lcom/reandroid/dex/debug/DebugStartLocalBlock;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ", "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public usedIds()Ljava/util/Iterator;
+    .locals 2
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/Iterator<",
+            "Lcom/reandroid/dex/id/IdItem;",
+            ">;"
+        }
+    .end annotation
+
+    .line 66
+    invoke-super {p0}, Lcom/reandroid/dex/debug/DebugStartLocalBlock;->usedIds()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lcom/reandroid/dex/debug/DebugStartLocalExtended;->mSignature:Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;
+
+    .line 67
+    invoke-virtual {v1}, Lcom/reandroid/dex/reference/Base1Ule128IdItemReference;->getItem()Lcom/reandroid/dex/id/IdItem;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lcom/reandroid/utils/collection/SingleIterator;->of(Ljava/lang/Object;)Ljava/util/Iterator;
+
+    move-result-object v1
+
+    .line 66
+    invoke-static {v0, v1}, Lcom/reandroid/utils/collection/CombiningIterator;->two(Ljava/util/Iterator;Ljava/util/Iterator;)Ljava/util/Iterator;
+
+    move-result-object v0
+
+    return-object v0
+.end method

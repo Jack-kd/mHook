@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/root_layout" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:visibility="invisible" android:layout_width="0.100000024dip" android:layout_height="@dimen/dp_55" />
+    <LinearLayout android:gravity="center_vertical" android:id="@id/ll_left" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.5">
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/ll_icon_left_bg" android:layout_width="wrap_content" android:layout_height="fill_parent">
+            <ImageView android:id="@id/iv_left" android:padding="@dimen/dp_18" android:layout_width="@dimen/dp_55" android:layout_height="fill_parent" android:src="@drawable/ic_back" />
+        </LinearLayout>
+        <TextView android:textColor="@color/white" android:id="@id/tv_left" android:paddingLeft="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="left" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="4.0">
+        <com.tamsiree.rxui.view.RxTextAutoZoom android:textSize="20.0sp" android:textColor="@color/white" android:textColorHint="@android:color/white" android:gravity="center" android:id="@id/tv_rx_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="个人资料" android:hint="标题" android:maxLength="240" android:inputType="textMultiLine|textNoSuggestions" android:isScrollContainer="false" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center" android:id="@id/ll_right" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.5">
+        <TextView android:textColor="@color/white" android:gravity="end" android:id="@id/tv_right" android:paddingRight="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="right" />
+        <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/ll_icon_right_bg" android:layout_width="wrap_content" android:layout_height="fill_parent">
+            <ImageView android:id="@id/iv_right" android:padding="@dimen/dp_18" android:layout_width="@dimen/dp_55" android:layout_height="fill_parent" android:src="@drawable/icon_menu" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

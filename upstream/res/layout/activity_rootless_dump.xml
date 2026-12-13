@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/md_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="12.0dip" android:paddingTop="24.0dip" android:paddingRight="20.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/btn_back" android:padding="8.0dip" android:focusable="true" android:clickable="true" android:layout_width="40.0dip" android:layout_height="40.0dip" android:foreground="?android:selectableItemBackgroundBorderless" android:src="@drawable/ic_back" android:tint="@color/md_text_primary" />
+        <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="@color/md_text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:text="重打包分析（免root）" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:paddingLeft="20.0dip" android:paddingRight="20.0dip" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0">
+        <TextView android:textSize="13.0sp" android:textColor="@color/md_text_secondary" android:gravity="center" android:id="@id/file_info" android:background="@drawable/md_card_bg" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="未选择 APK" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="12.0dip">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/md_primary" android:gravity="center" android:id="@id/btn_choose" android:background="@drawable/md_button_outline" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="44.0dip" android:text="选择 APK" android:layout_weight="1.0" />
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/md_primary" android:gravity="center" android:id="@id/btn_start" android:background="@drawable/md_button_outline" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="44.0dip" android:layout_marginLeft="12.0dip" android:text="开始重打包" android:layout_weight="1.0" />
+        </LinearLayout>
+        <TextView android:textSize="11.0sp" android:textColor="@color/md_text_tertiary" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="流程：选APK → 嵌入动态分析模块并重签名（NPatch）→ 导出 patched APK → 安装运行即自动动态分析" />
+        <TextView android:textSize="10.0sp" android:textColor="@color/md_text_tertiary" android:gravity="center" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="签名强度检测：Java签名API篡改返回原签名 + 读取自身APK重定向到原包副本；硬编码哈希/内存完整性校验免root无法绕过" />
+        <LinearLayout android:orientation="vertical" android:background="@drawable/bg_ai_output" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="12.0dip" android:layout_weight="1.0">
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <View android:background="@drawable/bg_output_dot" android:layout_width="8.0dip" android:layout_height="8.0dip" />
+                <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#d9ffffff" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:text="处理日志" android:layout_weight="1.0" />
+                <TextView android:textSize="11.0sp" android:textColor="#66ffffff" android:id="@id/out_clear" android:focusable="true" android:clickable="true" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="清空" />
+            </LinearLayout>
+            <ScrollView android:id="@id/out_scroll" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="10.0dip" android:layout_weight="1.0" android:overScrollMode="never">
+                <TextView android:textSize="12.0sp" android:textColor="#bfffffff" android:id="@id/out_log" android:layout_width="fill_parent" android:layout_height="wrap_content" android:lineSpacingExtra="3.0dip" android:fontFamily="monospace" />
+            </ScrollView>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

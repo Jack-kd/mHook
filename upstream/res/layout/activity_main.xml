@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/md_root" android:background="@color/md_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/md_appbar" android:background="@color/md_primary" android:layout_width="fill_parent" android:layout_height="56.0dip" android:elevation="3.0dip">
+            <ImageView android:id="@id/md_btn_menu" android:background="?android:selectableItemBackground" android:padding="14.0dip" android:layout_width="52.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_menu" android:tint="#ffffffff" android:contentDescription="打开侧边栏" />
+            <TextView android:textSize="20.0sp" android:textColor="#ffffffff" android:ellipsize="end" android:id="@id/md_title" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="4.0dip" android:text="控制台" android:maxLines="1" android:layout_weight="1.0" />
+            <ImageView android:id="@id/md_btn_search" android:background="?android:selectableItemBackground" android:padding="13.0dip" android:layout_width="48.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_search" android:tint="#ffffffff" android:contentDescription="搜索功能" />
+            <ImageView android:id="@id/md_btn_more" android:background="?android:selectableItemBackground" android:padding="13.0dip" android:layout_width="48.0dip" android:layout_height="fill_parent" android:src="@drawable/ic_more" android:tint="#ffffffff" android:contentDescription="更多" />
+        </LinearLayout>
+        <FrameLayout android:id="@id/md_content" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.0" />
+    </LinearLayout>
+    <View android:id="@id/md_scrim" android:background="@color/md_scrim" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+    <include layout="@layout/md_drawer_panel" />
+</FrameLayout>

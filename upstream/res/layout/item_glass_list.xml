@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/row" android:background="@color/md_card" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content" android:foreground="?android:selectableItemBackground" android:minHeight="56.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/icon_box_sm" android:background="@drawable/bg_icon_box_sm" android:layout_width="28.0dip" android:layout_height="28.0dip">
+        <ImageView android:layout_gravity="center" android:id="@id/icon" android:layout_width="14.0dip" android:layout_height="14.0dip" app:srcCompat="@drawable/ic_setting" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_weight="1.0">
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/md_text_primary" android:id="@id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="设置项" />
+        <TextView android:textSize="12.0sp" android:textColor="@color/md_text_secondary" android:id="@id/subtitle" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" />
+    </LinearLayout>
+    <FrameLayout android:id="@id/toggle" android:background="@drawable/bg_toggle_track" android:focusable="false" android:visibility="gone" android:clickable="false" android:layout_width="44.0dip" android:layout_height="26.0dip">
+        <View android:layout_gravity="center_vertical" android:id="@id/toggle_knob" android:background="@drawable/bg_toggle_knob" android:layout_width="22.0dip" android:layout_height="22.0dip" android:layout_margin="1.0dip" />
+    </FrameLayout>
+    <ImageView android:id="@id/arrow" android:visibility="gone" android:layout_width="16.0dip" android:layout_height="16.0dip" android:layout_marginLeft="8.0dip" android:src="@drawable/ic_chevron" android:tint="@color/md_text_tertiary" />
+</LinearLayout>

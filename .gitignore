@@ -70,3 +70,10 @@ app/src/main/assets/killer-dex.jar
 app/src/main/assets/killer_libs/
 app/src/main/java/bin/
 native_mhook/
+
+# === 补全构建体系（覆盖上面的通用排除）===
+# 固定自签密钥必须入库，保证 Actions 产物互相覆盖安装
+!signing/mhook-release.jks
+# 基线 dex / 资产 / smali 必须入库
+!upstream/
+!upstream/**

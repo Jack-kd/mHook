@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/aa_dialog_bg" android:paddingLeft="36.0dip" android:paddingTop="18.0dip" android:paddingRight="36.0dip" android:paddingBottom="18.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.tamsiree.rxui.view.progressing.SpinKitView android:layout_gravity="center" android:id="@id/spin_kit" android:padding="10.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" app:SpinKit_Color="#ff3f51b5" style="@style/SpinKitView.CubeGrid" />
+    <TextView android:textSize="16.0sp" android:textColor="@color/brown" android:layout_gravity="bottom|center" android:id="@id/name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="正在进行网络请求..." />
+</LinearLayout>

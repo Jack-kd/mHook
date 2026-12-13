@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/md_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="12.0dip" android:paddingTop="24.0dip" android:paddingRight="20.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/btn_back" android:padding="8.0dip" android:focusable="true" android:clickable="true" android:layout_width="40.0dip" android:layout_height="40.0dip" android:foreground="?android:selectableItemBackgroundBorderless" android:src="@drawable/ic_back" android:tint="@color/md_text_primary" />
+        <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="@color/md_text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:text="修改返回值" />
+    </LinearLayout>
+    <ScrollView android:paddingLeft="20.0dip" android:paddingRight="20.0dip" android:paddingBottom="24.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent" android:overScrollMode="never">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <FrameLayout android:background="@drawable/md_card_bg" android:paddingLeft="16.0dip" android:paddingTop="8.0dip" android:paddingRight="16.0dip" android:paddingBottom="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <TextView android:textSize="13.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12.0dip" android:text="类名" />
+                    <EditText android:textSize="14.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:id="@id/className" android:background="@drawable/md_card_bg" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:hint="例：Lcom/abc/ab; com.abc.ab" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="方法名" />
+                    <EditText android:textSize="14.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:id="@id/methodName" android:background="@drawable/md_card_bg" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:hint="例：open isXXX" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="参数" />
+                    <EditText android:textSize="14.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:id="@id/paramsName" android:background="@drawable/md_card_bg" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:hint="例：(Lxx/xx;Lyy/yy;) xx.xx,yy.yy" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="返回值类型" />
+                    <EditText android:textSize="14.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:id="@id/returnType" android:background="@drawable/md_card_bg" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:hint="例：Z I" />
+                    <TextView android:textSize="13.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dip" android:text="返回值" />
+                    <EditText android:textSize="14.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:id="@id/returnData" android:background="@drawable/md_card_bg" android:padding="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:hint="例：true 1 或字符串" />
+                </LinearLayout>
+            </FrameLayout>
+            <LinearLayout android:gravity="center" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="18.0dip">
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/md_primary" android:gravity="center" android:id="@id/success" android:background="@drawable/md_button_outline" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="44.0dip" android:text="检查" android:layout_weight="1.0" />
+                <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="@color/md_primary" android:gravity="center" android:id="@id/save" android:background="@drawable/md_button_outline" android:focusable="true" android:visibility="gone" android:clickable="true" android:layout_width="0.0dip" android:layout_height="44.0dip" android:layout_marginLeft="12.0dip" android:text="保存" android:layout_weight="1.0" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

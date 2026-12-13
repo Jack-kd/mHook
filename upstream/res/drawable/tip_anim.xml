@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animation-list android:oneshot="true"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:duration="300" android:drawable="@drawable/idp" />
+    <item android:duration="300" android:drawable="@drawable/idq" />
+    <item android:duration="300" android:drawable="@drawable/idr" />
+    <item android:duration="300" android:drawable="@drawable/ids" />
+    <item android:duration="300" android:drawable="@drawable/idt" />
+    <item android:duration="300" android:drawable="@android:color/transparent" />
+</animation-list>

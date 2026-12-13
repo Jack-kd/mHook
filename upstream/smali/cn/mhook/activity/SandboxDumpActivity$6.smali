@@ -1,0 +1,222 @@
+.class Lcn/mhook/activity/SandboxDumpActivity$6;
+.super Ljava/lang/Object;
+.source "SandboxDumpActivity.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcn/mhook/activity/SandboxDumpActivity;->runEbpfDump(Ljava/lang/String;)V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+.field final synthetic val$pkg:Ljava/lang/String;
+
+
+# direct methods
+.method constructor <init>(Lcn/mhook/activity/SandboxDumpActivity;Ljava/lang/String;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()V"
+        }
+    .end annotation
+
+    .line 163
+    iput-object p1, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    iput-object p2, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->val$pkg:Ljava/lang/String;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .locals 7
+
+    const-string v0, "ebpf_dump"
+
+    .line 167
+    :try_start_0
+    new-instance v3, Ljava/io/File;
+
+    iget-object v1, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    invoke-virtual {v1}, Lcn/mhook/activity/SandboxDumpActivity;->getFilesDir()Ljava/io/File;
+
+    move-result-object v1
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    sget-object v0, Ljava/io/File;->separator:Ljava/lang/String;
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    iget-object v2, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->val$pkg:Ljava/lang/String;
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v3, v1, v0}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
+
+    .line 168
+    invoke-virtual {v3}, Ljava/io/File;->exists()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    invoke-static {v0, v3}, Lcn/mhook/activity/SandboxDumpActivity;->-$$Nest$mdeleteDumpDir(Lcn/mhook/activity/SandboxDumpActivity;Ljava/io/File;)V
+
+    .line 169
+    :cond_0
+    invoke-virtual {v3}, Ljava/io/File;->mkdirs()Z
+
+    .line 170
+    iget-object v0, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    invoke-static {v0, v3}, Lcn/mhook/activity/SandboxDumpActivity;->-$$Nest$fputebpfDirOverride(Lcn/mhook/activity/SandboxDumpActivity;Ljava/io/File;)V
+
+    .line 171
+    iget-object v1, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    iget-object v2, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->val$pkg:Ljava/lang/String;
+
+    new-instance v5, Lcn/mhook/activity/SandboxDumpActivity$6$1;
+
+    invoke-direct {v5, p0}, Lcn/mhook/activity/SandboxDumpActivity$6$1;-><init>(Lcn/mhook/activity/SandboxDumpActivity$6;)V
+
+    new-instance v6, Lcn/mhook/activity/SandboxDumpActivity$6$2;
+
+    invoke-direct {v6, p0}, Lcn/mhook/activity/SandboxDumpActivity$6$2;-><init>(Lcn/mhook/activity/SandboxDumpActivity$6;)V
+
+    const/16 v4, 0x5a
+
+    invoke-static/range {v1 .. v6}, Lcn/mhook/npatch/EbpfDumper;->dump(Landroid/content/Context;Ljava/lang/String;Ljava/io/File;ILcn/mhook/npatch/EbpfDumper$Log;Lcn/mhook/npatch/EbpfDumper$Tick;)I
+
+    move-result v0
+
+    if-lez v0, :cond_3
+
+    .line 215
+    iget-object v1, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    invoke-static {v1}, Lcn/mhook/activity/SandboxDumpActivity;->-$$Nest$fgethandler(Lcn/mhook/activity/SandboxDumpActivity;)Landroid/os/Handler;
+
+    move-result-object v1
+
+    new-instance v2, Lcn/mhook/activity/SandboxDumpActivity$6$3;
+
+    invoke-direct {v2, p0, v0}, Lcn/mhook/activity/SandboxDumpActivity$6$3;-><init>(Lcn/mhook/activity/SandboxDumpActivity$6;I)V
+
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 225
+    new-instance v0, Lcn/mhook/activity/SandboxDumpActivity$6$4;
+
+    invoke-direct {v0, p0}, Lcn/mhook/activity/SandboxDumpActivity$6$4;-><init>(Lcn/mhook/activity/SandboxDumpActivity$6;)V
+
+    invoke-static {v3, v0}, Lcn/mhook/npatch/DexMerger;->merge(Ljava/io/File;Lcn/mhook/npatch/DexMerger$Log;)I
+
+    move-result v0
+
+    if-lez v0, :cond_1
+
+    .line 238
+    iget-object v1, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    iget-object v2, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->val$pkg:Ljava/lang/String;
+
+    invoke-static {v1, v2, v3}, Lcn/mhook/activity/SandboxDumpActivity;->-$$Nest$mexportZip(Lcn/mhook/activity/SandboxDumpActivity;Ljava/lang/String;Ljava/io/File;)Ljava/lang/String;
+
+    move-result-object v1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v1, 0x0
+
+    :goto_0
+    if-eqz v1, :cond_2
+
+    .line 240
+    iget-object v2, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    invoke-static {v2, v3}, Lcn/mhook/activity/SandboxDumpActivity;->-$$Nest$mdeleteDumpDir(Lcn/mhook/activity/SandboxDumpActivity;Ljava/io/File;)V
+
+    .line 242
+    :cond_2
+    iget-object v2, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    invoke-static {v2}, Lcn/mhook/activity/SandboxDumpActivity;->-$$Nest$fgethandler(Lcn/mhook/activity/SandboxDumpActivity;)Landroid/os/Handler;
+
+    move-result-object v2
+
+    new-instance v3, Lcn/mhook/activity/SandboxDumpActivity$6$5;
+
+    invoke-direct {v3, p0, v0, v1}, Lcn/mhook/activity/SandboxDumpActivity$6$5;-><init>(Lcn/mhook/activity/SandboxDumpActivity$6;ILjava/lang/String;)V
+
+    invoke-virtual {v2, v3}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+
+    .line 260
+    :cond_3
+    iget-object v0, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    invoke-static {v0}, Lcn/mhook/activity/SandboxDumpActivity;->-$$Nest$fgethandler(Lcn/mhook/activity/SandboxDumpActivity;)Landroid/os/Handler;
+
+    move-result-object v0
+
+    new-instance v1, Lcn/mhook/activity/SandboxDumpActivity$6$6;
+
+    invoke-direct {v1, p0}, Lcn/mhook/activity/SandboxDumpActivity$6$6;-><init>(Lcn/mhook/activity/SandboxDumpActivity$6;)V
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    return-void
+
+    :catchall_0
+    move-exception v0
+
+    .line 269
+    iget-object v1, p0, Lcn/mhook/activity/SandboxDumpActivity$6;->this$0:Lcn/mhook/activity/SandboxDumpActivity;
+
+    invoke-static {v1}, Lcn/mhook/activity/SandboxDumpActivity;->-$$Nest$fgethandler(Lcn/mhook/activity/SandboxDumpActivity;)Landroid/os/Handler;
+
+    move-result-object v1
+
+    new-instance v2, Lcn/mhook/activity/SandboxDumpActivity$6$7;
+
+    invoke-direct {v2, p0, v0}, Lcn/mhook/activity/SandboxDumpActivity$6$7;-><init>(Lcn/mhook/activity/SandboxDumpActivity$6;Ljava/lang/Throwable;)V
+
+    invoke-virtual {v1, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    return-void
+.end method

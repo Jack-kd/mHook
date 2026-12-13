@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:background="@color/blue" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/ll_back" android:visibility="invisible" android:layout_width="60.0dip" android:layout_height="50.0dip">
+        <ImageView android:id="@id/iv_back" android:background="@drawable/previous_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+    </LinearLayout>
+    <TextView android:textSize="20.0sp" android:textColor="@color/white" android:gravity="center" android:id="@id/tvContent" android:layout_width="0.0dip" android:layout_height="50.0dip" android:text="VonCat" android:layout_weight="1.0" />
+    <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@id/ll_menu" android:visibility="invisible" android:layout_width="60.0dip" android:layout_height="50.0dip">
+        <ImageView android:id="@id/iv_menu" android:visibility="visible" android:layout_width="25.0dip" android:layout_height="25.0dip" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:layout_gravity="bottom" android:orientation="vertical" android:background="@drawable/transparent_bg" android:paddingLeft="@dimen/dp_10" android:paddingRight="@dimen/dp_10" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_round_white" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <TextView android:textColor="#ffb9b9b9" android:gravity="center" android:layout_width="fill_parent" android:layout_height="@dimen/dp_40" android:text="请选择图片来源" />
+        <View android:background="#ffb9b9b9" android:layout_width="fill_parent" android:layout_height="0.100000024dip" />
+        <TextView android:textSize="@dimen/sp_16" android:textColor="#ff9fcdd3" android:gravity="center" android:id="@id/tv_original_image" android:layout_width="fill_parent" android:layout_height="@dimen/dp_50" android:text="查看原图" />
+        <View android:background="#ffcccccc" android:layout_width="fill_parent" android:layout_height="0.100000024dip" />
+        <TextView android:textSize="@dimen/sp_16" android:textColor="#ff009ee7" android:gravity="center" android:id="@id/tv_camera" android:layout_width="fill_parent" android:layout_height="@dimen/dp_50" android:text="照相机" />
+        <View android:background="#ffcccccc" android:layout_width="fill_parent" android:layout_height="0.100000024dip" />
+        <TextView android:textSize="@dimen/sp_16" android:textColor="#ffff4081" android:gravity="center" android:id="@id/tv_file" android:layout_width="fill_parent" android:layout_height="@dimen/dp_50" android:text="相册" />
+    </LinearLayout>
+    <Button android:textSize="@dimen/sp_16" android:textStyle="bold" android:textColor="#ffcccccc" android:gravity="center" android:id="@id/btnCancel" android:background="@drawable/shape_round_white" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/dp_10" android:layout_marginBottom="@dimen/dp_10" android:text="取消" />
+</LinearLayout>

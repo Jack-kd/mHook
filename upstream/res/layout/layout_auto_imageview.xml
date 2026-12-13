@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/de_frm_backgroud" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/img_backgroud" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_marginLeft="@dimen/rxauto_imageview_left" android:layout_marginRight="@dimen/rxauto_imageview_Right" android:scaleType="centerCrop" />
+</FrameLayout>

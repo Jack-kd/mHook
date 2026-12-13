@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/md_row" android:background="@drawable/md_row_ripple" android:paddingLeft="16.0dip" android:paddingRight="12.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="48.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@id/md_row_icon" android:layout_width="24.0dip" android:layout_height="24.0dip" android:src="@drawable/ic_app_grid" android:tint="@color/md_icon_tint" android:importantForAccessibility="no" />
+    <TextView android:textSize="15.0sp" android:textColor="@color/md_text_primary" android:ellipsize="end" android:id="@id/md_row_title" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="16.0dip" android:text="控制台" android:maxLines="1" android:layout_weight="1.0" />
+    <TextView android:textSize="10.0sp" android:textColor="@color/md_primary" android:id="@id/md_row_badge" android:background="@drawable/md_badge_bg" android:paddingLeft="6.0dip" android:paddingTop="2.0dip" android:paddingRight="6.0dip" android:paddingBottom="2.0dip" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginRight="4.0dip" android:text="Xposed" />
+</LinearLayout>

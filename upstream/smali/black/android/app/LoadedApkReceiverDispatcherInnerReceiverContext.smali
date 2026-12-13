@@ -1,0 +1,34 @@
+.class public interface abstract Lblack/android/app/LoadedApkReceiverDispatcherInnerReceiverContext;
+.super Ljava/lang/Object;
+.source "r8-map-id-5c50ef2d1daf05c8de3ad77539d3a0142c76b30e2dce1718a97f6b9edef93e71"
+
+
+# annotations
+.annotation runtime Ltop/niunaijun/blackreflection/annotation/BClassNameNotProcess;
+    value = "android.app.LoadedApk$ReceiverDispatcher$InnerReceiver"
+.end annotation
+
+
+# virtual methods
+.method public abstract _check_mDispatcher()Ljava/lang/reflect/Field;
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BFieldCheckNotProcess;
+    .end annotation
+.end method
+
+.method public abstract _set_mDispatcher(Ljava/lang/Object;)V
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BFieldSetNotProcess;
+    .end annotation
+.end method
+
+.method public abstract mDispatcher()Ljava/lang/ref/WeakReference;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/lang/ref/WeakReference<",
+            "*>;"
+        }
+    .end annotation
+
+    .annotation runtime Ltop/niunaijun/blackreflection/annotation/BFieldNotProcess;
+    .end annotation
+.end method

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/server_row" android:background="?android:selectableItemBackground" android:paddingLeft="16.0dip" android:paddingTop="12.0dip" android:paddingRight="16.0dip" android:paddingBottom="12.0dip" android:focusable="true" android:clickable="true" android:longClickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <FrameLayout android:id="@id/server_icon" android:background="@drawable/bg_icon_box_sm" android:layout_width="36.0dip" android:layout_height="36.0dip">
+        <ImageView android:layout_gravity="center" android:layout_width="18.0dip" android:layout_height="18.0dip" android:src="@drawable/ic_app_grid" android:tint="@color/md_primary" />
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_marginLeft="12.0dip" android:layout_weight="1.0">
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="@color/md_text_primary" android:id="@id/server_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="服务器" />
+        <TextView android:textSize="11.0sp" android:textColor="@color/md_text_secondary" android:ellipsize="end" android:id="@id/server_url" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="http://127.0.0.1:8787/mcp" android:maxLines="1" android:fontFamily="monospace" />
+        <TextView android:textSize="11.0sp" android:textColor="@color/md_text_tertiary" android:id="@id/server_desc" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="点击切换，长按管理" />
+    </LinearLayout>
+    <FrameLayout android:id="@id/server_toggle" android:background="@drawable/bg_toggle_track" android:focusable="false" android:clickable="false" android:layout_width="44.0dip" android:layout_height="26.0dip">
+        <View android:layout_gravity="center_vertical" android:id="@id/server_toggle_knob" android:background="@drawable/bg_toggle_knob" android:layout_width="22.0dip" android:layout_height="22.0dip" android:layout_margin="1.0dip" />
+    </FrameLayout>
+</LinearLayout>

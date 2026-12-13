@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:background="@color/md_bg" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="12.0dip" android:paddingTop="24.0dip" android:paddingRight="20.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <ImageView android:id="@id/btn_back" android:padding="8.0dip" android:focusable="true" android:clickable="true" android:layout_width="40.0dip" android:layout_height="40.0dip" android:foreground="?android:selectableItemBackgroundBorderless" android:src="@drawable/ic_back" android:tint="@color/md_text_primary" />
+        <TextView android:textSize="20.0sp" android:textStyle="bold" android:textColor="@color/md_text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8.0dip" android:text="AI 设置" />
+    </LinearLayout>
+    <ScrollView android:paddingLeft="20.0dip" android:paddingRight="20.0dip" android:paddingBottom="24.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
+        <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <FrameLayout android:background="@drawable/md_card_bg" android:paddingLeft="16.0dip" android:paddingRight="16.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+                <LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                    <LinearLayout android:orientation="vertical" android:paddingTop="14.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="API 地址" />
+                        <EditText android:textSize="15.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:id="@id/et_base_url" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="https://api.openai.com/v1" android:inputType="textUri" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:paddingTop="14.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textSize="12.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="API Key" />
+                            <EditText android:textSize="15.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:id="@id/et_api_key" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="sk-..." android:inputType="textPassword" />
+                        </LinearLayout>
+                        <ImageView android:id="@id/btn_eye" android:padding="6.0dip" android:focusable="true" android:clickable="true" android:layout_width="32.0dip" android:layout_height="32.0dip" android:layout_marginLeft="8.0dip" android:foreground="?android:selectableItemBackgroundBorderless" android:src="@drawable/ic_eye" android:tint="@color/md_text_tertiary" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:paddingTop="14.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="模型" />
+                        <EditText android:textSize="15.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:id="@id/et_model" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="gpt-4o-mini" android:inputType="text" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:paddingTop="14.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Max Tokens" />
+                        <EditText android:textSize="15.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:id="@id/et_max_tokens" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="2048" android:inputType="number" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="最大工具调用轮数" />
+                        <EditText android:textSize="15.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:id="@id/et_max_steps" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="32" android:inputType="number" />
+                    </LinearLayout>
+                    <LinearLayout android:orientation="vertical" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <TextView android:textSize="12.0sp" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="自定义提示词（附加到所有 AI 场景，优先级最高）" />
+                        <EditText android:textSize="14.0sp" android:textColor="@color/md_text_primary" android:textColorHint="@color/md_text_tertiary" android:gravity="start|center|top" android:id="@id/et_custom_prompt" android:background="@android:color/transparent" android:layout_width="fill_parent" android:layout_height="wrap_content" android:hint="例如：始终用中文回答；优先给出可一键导入的 Hook 配置" android:minLines="4" android:inputType="textMultiLine" />
+                    </LinearLayout>
+                    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/btn_skill_manage" android:background="?android:selectableItemBackground" android:paddingTop="14.0dip" android:paddingBottom="14.0dip" android:focusable="true" android:clickable="true" android:layout_width="fill_parent" android:layout_height="wrap_content">
+                        <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                            <TextView android:textSize="15.0sp" android:textColor="@color/md_text_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="技能管理" />
+                            <TextView android:textSize="11.0sp" android:textColor="@color/md_text_tertiary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="查看/新建/编辑/删除 AI 逆向技能" />
+                        </LinearLayout>
+                        <ImageView android:layout_width="20.0dip" android:layout_height="20.0dip" android:src="@drawable/ic_back" android:tint="@color/md_text_tertiary" android:rotation="180.0" />
+                    </LinearLayout>
+                    <TextView android:textSize="12.0sp" android:textColor="@color/md_primary" android:id="@id/test_result" android:background="@drawable/md_button_outline" android:padding="10.0dip" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="14.0dip" />
+                </LinearLayout>
+            </FrameLayout>
+            <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip">
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btn_test" android:background="@drawable/md_button_outline" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="56.0dip" android:layout_marginRight="4.0dip" android:foreground="?android:selectableItemBackground" android:layout_weight="1.0">
+                    <ImageView android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_analyze" android:tint="@color/md_primary" />
+                    <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="@color/md_primary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="连接测试" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btn_cancel" android:background="@drawable/md_button_outline" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="56.0dip" android:layout_marginLeft="4.0dip" android:layout_marginRight="4.0dip" android:foreground="?android:selectableItemBackground" android:layout_weight="1.0">
+                    <ImageView android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_back" android:tint="@color/md_text_secondary" />
+                    <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="@color/md_text_secondary" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="取消" />
+                </LinearLayout>
+                <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/btn_save" android:background="@drawable/md_button_outline" android:focusable="true" android:clickable="true" android:layout_width="0.0dip" android:layout_height="56.0dip" android:layout_marginLeft="4.0dip" android:foreground="?android:selectableItemBackground" android:layout_weight="1.0">
+                    <ImageView android:layout_width="22.0dip" android:layout_height="22.0dip" android:src="@drawable/ic_save" android:tint="@color/md_success" />
+                    <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="@color/md_success" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="保存" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

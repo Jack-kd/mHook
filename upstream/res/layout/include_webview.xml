@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center" android:orientation="vertical" android:id="@id/LinearLayout2" android:background="@color/white" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ProgressBar android:id="@id/pb_web_base" android:layout_width="fill_parent" android:layout_height="3.0dip" style="?android:progressBarStyleHorizontal" />
+    <WebView android:id="@id/web_base" android:focusable="true" android:focusableInTouchMode="true" android:fitsSystemWindows="true" android:clipToPadding="true" android:layout_width="fill_parent" android:layout_height="fill_parent" />
+</LinearLayout>

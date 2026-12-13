@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:background="@drawable/shape_round_white" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginLeft="@dimen/dp_10" android:layout_marginRight="@dimen/dp_10">
+        <TextView android:textSize="@dimen/sp_14" android:textColor="#ff9fcdd3" android:gravity="center" android:id="@id/tv_original_image" android:padding="@dimen/dp_10" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="查\u0009看\u0009原\u0009图" />
+        <View android:background="@color/e" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <TextView android:textSize="@dimen/sp_14" android:textColor="#fffbb02d" android:gravity="center" android:id="@id/tv_file" android:padding="@dimen/dp_10" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="相\u0009册" />
+        <View android:background="@color/e" android:layout_width="fill_parent" android:layout_height="1.0dip" />
+        <TextView android:textSize="@dimen/sp_14" android:textColor="#ffa1a1a1" android:gravity="center" android:id="@id/tv_camera" android:padding="@dimen/dp_10" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="拍\u0009照" />
+    </LinearLayout>
+    <Button android:textSize="@dimen/sp_14" android:textColor="#ffa1a1a1" android:gravity="center" android:orientation="horizontal" android:id="@id/tv_cancel" android:background="@drawable/shape_round_white" android:padding="@dimen/dp_10" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_margin="@dimen/dp_10" android:text="取\u0009消" />
+</LinearLayout>
