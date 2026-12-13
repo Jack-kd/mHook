@@ -38,6 +38,9 @@ cn.mhook 的类名未被 R8 混淆（`SignBypassActivity` 等原名保留），s
 
 已带补丁：
 - `01-no-login.py` — 免登录（把 `CloudApi.loggedIn()` 改成恒 true）
+- `02-compat-no-behavior-hook.py` — 兼容防御：默认关闭"应用行为分析"hook，规避与设备上其它 LSPosed 模块（如算法助手 com.junge.algorithmAide）的 FileHook/ShellHook 叠加导致的 NPE 风暴闪退。仅关闭该调试日志功能，不影响主功能。
+
+> 关于崩溃：若设备上装了 algorithmAide 等模块并勾选本 App 作用域，其 FileHook 对 null 调 toString() 会抛 NPE 拖慢/拖崩进程；patch 02 让 mHook 不再高频触发文件事件，显著缓解。最彻底的办法仍是在 LSPosed 里取消这些模块对本 App 的作用域。
 
 ## 出包
 
