@@ -39,10 +39,14 @@ jobs:
           sudo wget -q https://dl.google.com/android/repository/build-tools_r34-linux.zip -O /tmp/build-tools.zip
           sudo unzip -q /tmp/build-tools.zip -d /opt/bt
           BT=$(find /opt/bt -maxdepth 2 -name apksigner | xargs dirname | head -1)
-          echo "BT=$BT" >> $GITHUB_ENV
+          echo "BT_DIR=$BT" >> $GITHUB_ENV
           echo "$BT" >> $GITHUB_PATH
           apktool --version
-          apksigner --version
+          echo "BT_DIR=$BT"
+
+      - name: Verify tools (PATH from previous step now active)
+        run: |
+          which apksigner && apksigner --version && which zipalign
 
       - name: Ensure apktool framework
         run: |
@@ -74,11 +78,11 @@ jobs:
 
       - name: Zipalign
         run: |
-          zipalign -p -f 4 unsigned.apk aligned.apk
+          "$BT_DIR/zipalign" -p -f 4 unsigned.apk aligned.apk
 
       - name: Sign with fixed self-signed key
         run: |
-          apksigner sign \
+          "$BT_DIR/apksigner" sign \
             --ks signing/mhook-release.jks \
             --ks-key-alias mhook \
             --ks-pass pass:mhook2026 \
@@ -88,7 +92,7 @@ jobs:
             --v3-signing-enabled true \
             --out mhook-patched-signed.apk \
             aligned.apk
-          apksigner verify --verbose mhook-patched-signed.apk | head -20
+          "$BT_DIR/apksigner" verify --verbose mhook-patched-signed.apk | head -20
 
       - name: Rename with version tag
         run: |
