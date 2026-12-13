@@ -107,10 +107,17 @@ jobs:
           path: mhook-3.1.7-patched-*.apk
           retention-days: 90
 
-      - name: Publish to Release (on tag)
-        if: startsWith(github.ref, 'refs/tags/')
+      - name: Publish to Release (every build)
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: patched-${{ github.run_number }}
+          name: mHook 3.1.7 patched #${{ github.run_number }}
+          body: |
+            自动构建产物（基线 = 官方 3.1.7 完整逆向，功能保真）
+            已应用补丁：免登录 + 兼容防御
+            签名：仓库内固定自签密钥，本 Release 各版本可互相覆盖安装
+            覆盖官方签名版需先卸载。
           files: mhook-3.1.7-patched-*.apk
+          generate_release_notes: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
